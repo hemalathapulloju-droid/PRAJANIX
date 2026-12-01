@@ -7,11 +7,7 @@ The only seeded rows are reference data created by migrations: complaint categor
 L 16 in the build sandbox; dependencies are pinned to ranges that support 3.11.
 # 🚀 PRAJANIX – AI-Powered Unified Civic & Ration Management Platform
 
-\<p align="center">   \<strong>Smart Governance • Intelligent Ration Management • AI-Driven Public Services\</strong> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.11+-blue?logo=python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/Django-5.0-green?logo=django](https://img.shields.io/badge/Django-5.0-green?logo=django)" />   \<img src="[https://img.shields.io/badge/DRF-REST%20API-red](https://img.shields.io/badge/DRF-REST%20API-red)" />   \<img src="[https://img.shields.io/badge/PostgreSQL-Database-blue?logo=postgresql](https://img.shields.io/badge/PostgreSQL-Database-blue?logo=postgresql)" />   \<img src="[https://img.shields.io/badge/TensorFlow-AI%2FML-orange?logo=tensorflow](https://img.shields.io/badge/TensorFlow-AI%2FML-orange?logo=tensorflow)" />   \<img src="[https://img.shields.io/badge/Redis-Background%20Jobs-red?logo=redis](https://img.shields.io/badge/Redis-Background%20Jobs-red?logo=redis)" />   \<img src="[https://img.shields.io/badge/License-MIT-yellow.svg](https://img.shields.io/badge/License-MIT-yellow.svg)" /> \</p>
-
----
 
 ## 📌 About the Project
 
