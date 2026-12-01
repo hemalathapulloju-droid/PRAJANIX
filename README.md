@@ -3,78 +3,369 @@
 Django 5 · DRF · PostgreSQL · Celery/Redis · TensorFlow/Keras · Leaflet/OpenStreetMap · Chart.js · Bootstrap 5 · PWA.
 
 Seven roles (Citizen, Ration Card Holder, Admin, Officer, Commissioner, Delivery Agent, Ration Shop Owner), each with its own dashboard.
-**No demo/fake data is inserted.** The only seeded rows are reference data created by migrations: complaint categories with default SLAs and badge definitions.
+The only seeded rows are reference data created by migrations: complaint categories with default SLAs and badge definitions.
+L 16 in the build sandbox; dependencies are pinned to ranges that support 3.11.
+# 🚀 PRAJANIX – AI-Powered Unified Civic & Ration Management Platform
 
-## 1. Quick start (Python 3.11.9 + PostgreSQL)
+\<p align="center">   \<strong>Smart Governance • Intelligent Ration Management • AI-Driven Public Services\</strong> \</p>
+
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.11+-blue?logo=python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)" />   \<img src="[https://img.shields.io/badge/Django-5.0-green?logo=django](https://img.shields.io/badge/Django-5.0-green?logo=django)" />   \<img src="[https://img.shields.io/badge/DRF-REST%20API-red](https://img.shields.io/badge/DRF-REST%20API-red)" />   \<img src="[https://img.shields.io/badge/PostgreSQL-Database-blue?logo=postgresql](https://img.shields.io/badge/PostgreSQL-Database-blue?logo=postgresql)" />   \<img src="[https://img.shields.io/badge/TensorFlow-AI%2FML-orange?logo=tensorflow](https://img.shields.io/badge/TensorFlow-AI%2FML-orange?logo=tensorflow)" />   \<img src="[https://img.shields.io/badge/Redis-Background%20Jobs-red?logo=redis](https://img.shields.io/badge/Redis-Background%20Jobs-red?logo=redis)" />   \<img src="[https://img.shields.io/badge/License-MIT-yellow.svg](https://img.shields.io/badge/License-MIT-yellow.svg)" /> \</p>
+
+---
+
+## 📌 About the Project
+
+**PRAJANIX** is an AI-powered unified civic and ration management platform designed to improve public service delivery through digital governance, automation, geospatial technology, and intelligent data processing.
+
+The platform brings citizens, ration card holders, government officials, commissioners, delivery agents, and ration shop owners together in one centralized ecosystem.
+
+It simplifies civic complaint resolution, ration distribution, inventory management, digital payments, delivery tracking, and administrative monitoring through seven dedicated role-based dashboards.
+
+## ✨ Key Features
+
+### 🏛️ Multi-Role Management
+
+- Seven dedicated dashboards with role-based access control.
+- Citizen and ration card holder registration.
+- Administrator and government official management.
+- Dedicated delivery agent and ration shop owner workflows.
+
+### 📢 Smart Complaint Management
+
+- Online civic complaint registration.
+- GPS-based complaint location tracking.
+- Image-based complaint submissions.
+- Duplicate complaint detection and upvoting.
+- Configurable Service Level Agreements (SLAs).
+- Automated complaint escalation.
+- Complaint history and audit logging.
+
+### 🛒 Digital Ration Management
+
+- Ration card and household management.
+- Ration shop and product administration.
+- Inventory and stock monitoring.
+- Shopping cart and order management.
+- Token generation and expiry.
+- Home delivery and store pickup.
+- OTP-based delivery verification.
+
+### 💳 Secure Payment Integration
+
+- UPI QR-based payment initiation.
+- Unique transaction references.
+- HMAC-SHA256 webhook verification.
+- Verified payment status processing.
+- Payment expiry and audit logging.
+
+### 🤖 AI & Machine Learning
+
+| Model / Algorithm         | Purpose                           |
+| ------------------------- | --------------------------------- |
+| CNN                       | Complaint severity classification |
+| LSTM                      | 14-day ration demand forecasting  |
+| Nearest Neighbour + 2-opt | Delivery route optimisation       |
+
+**CNN – Complaint Severity Classification**
+
+- Classifies complaints into Low, Medium, and High severity.
+- Uses labelled image datasets.
+- Evaluates accuracy, precision, recall, F1-score, and confusion matrix.
+
+**LSTM – Demand Forecasting**
+
+- Learns from actual paid-order history.
+- Predicts future product demand.
+- Estimates stock-out dates.
+- Provides inventory replenishment recommendations.
+- Evaluates performance using MAE and RMSE.
+
+> Note: CNN and LSTM models require sufficient real training data. Untrained models are marked as "Not Trained" and do not generate fabricated predictions. Route optimisation is an algorithm, not a trained ML model.
+
+### 🗺️ Geospatial Services
+
+- Leaflet map integration.
+- OpenStreetMap support.
+- GPS-based location capture.
+- Ward boundary visualisation using GeoJSON.
+- Location-aware complaint and delivery information.
+
+### ⚙️ Background Processing
+
+- Celery task execution.
+- Redis message broker and result backend.
+- Automatic unpaid payment expiry checks.
+- Periodic SLA escalation monitoring.
+- Scheduled ration token expiry.
+
+### 🔐 Security & Offline Support
+
+- OTP-based authentication.
+- Role-based permissions.
+- Secure payment webhook verification.
+- AES-GCM encrypted offline request storage.
+- Offline complaint and token request queuing.
+- Audit logging and login lockout support.
+
+---
+
+## 🧰 Tech Stack
+
+| Technology              | Usage                                |
+| ----------------------- | ------------------------------------ |
+| Python 3.11+            | Core programming                     |
+| Django 5                | Backend framework                    |
+| Django REST Framework   | REST API development                 |
+| PostgreSQL              | Relational database                  |
+| Celery                  | Background task processing           |
+| Redis                   | Task broker and cache                |
+| TensorFlow / Keras      | AI and ML                            |
+| Leaflet / OpenStreetMap | Maps and geolocation                 |
+| Chart.js                | Data visualisation                   |
+| Bootstrap 5             | Responsive UI                        |
+| PWA                     | Offline-first application experience |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                   PRAJANIX
+                       |
+           +-----------+-----------+
+           |           |           |
+        Citizens    Officials   Shop Owners
+           |           |           |
+           +-----------+-----------+
+                       |
+                Django Backend
+                       |
+             Django REST Framework
+                       |
+          +------------+------------+
+          |            |            |
+      PostgreSQL     Celery        Redis
+       Database      Worker       Broker
+                       |
+                 AI / ML Modules
+                       |
+             +---------+---------+
+             |         |         |
+            CNN       LSTM    Route Optimiser
+          Severity   Demand    Delivery Route
+        Classification Forecast  Optimisation
+```
+
+---
+
+## 📂 Project Setup
+
+### Prerequisites
+
+- Python 3.11+
+- PostgreSQL 13+
+- Redis
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-python3.11 -m venv .venv && source .venv/bin/activate     
+git clone <YOUR_REPOSITORY_URL>
+cd prajanix
+```
+
+### 2. Create Virtual Environment
+
+```bash
+python3.11 -m venv .venv
+```
+
+Activate it:
+
+**Linux / macOS**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows**
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-cp .env.example .env            
 ```
-Create the database (PostgreSQL 13+):
+
+### 4. Configure Environment
+
 ```bash
-sudo -u postgres psql -c "CREATE DATABASE prajanix;"      # DB_USER / DB_PASSWORD must match .env
+cp .env.example .env
 ```
-Set the schema up and start:
+
+Update the database credentials and other environment variables in `.env`.
+
+### 5. Create PostgreSQL Database
+
+```sql
+CREATE DATABASE prajanix;
+```
+
+### 6. Apply Migrations
+
 ```bash
 python manage.py migrate
-python manage.py create_platform_admin --unique-id ADMIN001 --email you@example.com --name "Site Admin"
+```
+
+### 7. Create Administrator
+
+```bash
+python manage.py create_platform_admin \
+  --unique-id ADMIN001 \
+  --email admin@example.com \
+  --name "Site Admin"
+```
+
+### 8. Run the Application
+
+```bash
 python manage.py runserver
 ```
-Open http://localhost:8000 and sign in with **ADMIN001**.
-No PostgreSQL yet? Set `USE_SQLITE=True` in `.env` for a trial run (PostgreSQL is the supported database).
 
-## 2. First-use workflow (how real data enters)
-1. Admin → **Users → Create official**: shop owner, officers, commissioner, delivery agents (they log in with their unique ID).
-2. Admin → **Ration shops → Add shop** (link the owner; add GPS) and **Products** (name, price, bag visual).
-3. Citizens self-register (mobile + email, OTP verified). Officer/Admin → **Ration cards → Register card**, then add household members.
-4. Shop owner stocks **Inventory**. Citizens can now shop, get tokens, pay by UPI, choose delivery/pickup.
-5. Admin → **SLA & wards** to tune SLA hours per category and upload ward GeoJSON.
+Open [**http://localhost:8000**](http://localhost:8000) in your browser.
 
-## 3. Background jobs (Celery + Redis)
+---
+
+## ⚡ Running Celery
+
+Start the Celery worker:
+
 ```bash
 celery -A prajanix worker -l info
+```
+
+Start Celery Beat:
+
+```bash
 celery -A prajanix beat -l info
 ```
-Beat runs: expire unpaid payments (every minute), SLA escalation check (5 min), token expiry (daily).
-The site stays correct without Celery (payments also expire lazily on access). For cron instead of Celery: `python manage.py run_periodic`.
 
-## 4. External services
-| Service | Configure | Notes |
-|---|---|---|
-| UPI payments | `UPI_MERCHANT_VPA`, `PAYMENT_WEBHOOK_SECRET`, `PAYMENT_GATEWAY` | The QR encodes a standard `upi://pay` link with your merchant VPA and a unique reference (`tr`). Configure your gateway/PSP to POST a webhook to `/ration/payments/webhook/` with header `X-Signature` = HMAC-SHA256(raw body, `PAYMENT_WEBHOOK_SECRET`) and JSON `{event_id, reference, status: success|failed, amount, gateway_txn_id}`. Payments become *successful* **only** through this verified webhook. If your PSP signs differently, adapt `ration/payments.py::sign/process_webhook` (one place). |
-| Sandbox test | `python manage.py simulate_payment_webhook <PAYMENT_REF>` | Sends a correctly signed webhook (refuses unless `PAYMENT_GATEWAY=sandbox`). |
-| OTP e-mail | `EMAIL_*` | Console backend by default (OTP printed in server log). |
-| OTP SMS | `SMS_BACKEND=dotted.path.to.func` | Callable `(mobile, message)`; default logs to console. Plug in your SMS provider. |
-| Address lookup | `REVERSE_GEOCODE_ENABLED`, `GEOCODER_USER_AGENT` | OpenStreetMap Nominatim (respect its usage policy; self-host for volume). |
-| Redis | `REDIS_URL`, `REDIS_CACHE` | Celery broker/result. Set `REDIS_CACHE=True` to also share login-lockout counters across workers (otherwise per-process memory cache is used). |
+Ensure Redis is running and configured in your environment.
 
-## 5. AI / ML (nothing is fabricated)
-Dashboard: **AI models** (admin/officer/commissioner). Untrained models show **Not Trained**.
-* **Complaint severity CNN** — needs a labelled dataset you provide:
-  `python manage.py train_cnn /data/severity --epochs 20` with folders `low/`, `medium/`, `high/` (≥10 images each). Metrics (accuracy, macro precision/recall/F1, confusion matrix) are measured on a held-out 20% split and stored with the model version. New complaints are classified only after a model is trained; otherwise severity stays "Not classified".
-* **Demand forecast LSTM** — trains from real paid-order history: `python manage.py train_forecast` (needs ≥45 days per product/shop). Produces 14-day forecasts, predicted stock-out dates and restock advice; reports MAE/RMSE (regression metrics).
-* **Route optimiser** — nearest-neighbour + 2-opt heuristic on real coordinates. It is an algorithm, not a trained model, and is labelled as such.
+---
 
-## 6. Tests
+## 🧠 Training AI Models
+
+### Train CNN
+
+Prepare the dataset:
+
+```text
+severity/
+├── low/
+├── medium/
+└── high/
+```
+
+Run:
+
 ```bash
-python manage.py test core        # 73 tests, ~1 min (includes a tiny CNN training run)
+python manage.py train_cnn /data/severity --epochs 20
+```
+
+### Train LSTM
+
+```bash
+python manage.py train_forecast
+```
+
+The forecasting pipeline requires at least 45 days of eligible paid-order history per product and shop.
+
+---
+
+## 🧪 Testing
+
+Run the automated test suite:
+
+```bash
+python manage.py test core
+```
+
+Run Django system checks:
+
+```bash
 python manage.py check
 ```
-Tests use Django's isolated test database; no test data touches your real database. They cover registration/OTP/login, role permissions, complaints, EXIF GPS, duplicates, upvotes, SLA escalation, tokens, cart/orders/stock, webhook verification, QR expiry, delivery custody OTPs, elderly delivery, ML status, certificates, audit logs and offline sync.
 
-## 7. Production deployment
-* `DJANGO_DEBUG=False`, strong `DJANGO_SECRET_KEY`, real `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS`; terminate TLS at your proxy (cookies/HSTS/SSL redirect switch on automatically).
-* `python manage.py collectstatic --noinput`; run `gunicorn prajanix.wsgi:application`; static files are served by WhiteNoise. Serve `/media/` (uploaded photos) from nginx or object storage (Django only serves it in DEBUG).
-* Run Celery worker + beat under systemd/supervisor; use managed PostgreSQL and Redis; back up the DB and `media/`.
-* Set a real `SMS_BACKEND`, SMTP, and your PSP webhook (HTTPS URL).
+The test suite covers authentication, permissions, complaints, GPS data, duplicate detection, SLA escalation, inventory, payments, delivery verification, AI model status, audit logs, and offline synchronisation.
 
-## 8. Known limitations (read before go-live)
-* Payment gateway: the webhook contract is generic HMAC-SHA256. Real PSP onboarding (e.g. signature header names, refunds for late payments) must be wired by you; late payments after QR expiry are flagged for manual refund (audit-logged), not auto-refunded.
-* Offline mode queues **complaint text/location and token requests** (AES-GCM encrypted in IndexedDB). Photos cannot be queued offline. Browser storage cannot be made fully tamper-proof on a compromised device.
-* The CNN/LSTM need your real data to train; accuracy depends entirely on that data.
-* Ward boundaries are display-only (not auto-assigned to complaints).
-* Leaflet/Bootstrap/Chart.js/fonts load from public CDNs; for air-gapped use, vendor them into `static/`.
-* Certificates carry no government logos or authorisation and say so.
-* Developed and tested on Python 3.12 + PostgreSQL 16 in the build sandbox; dependencies are pinned to ranges that support 3.11.
+---
+
+## 🗄️ Database & Initial Data
+
+PRAJANIX does not insert fabricated demonstration records.
+
+Only predefined reference data is seeded through migrations:
+
+- Complaint categories with default SLA configurations.
+- Badge definitions.
+
+All actual platform data is created through registration, administrator workflows, ration shop setup, inventory management, and user transactions.
+
+---
+
+## 🚀 Production Deployment
+
+Production configuration includes:
+
+- `DJANGO_DEBUG=False`
+- Strong Django secret key.
+- Production PostgreSQL database.
+- Managed Redis service.
+- Gunicorn application server.
+- WhiteNoise static file handling.
+- HTTPS and secure cookies.
+- Celery worker and Beat supervision.
+- Production email, SMS, and payment gateway configuration.
+
+---
+
+## ⚠️ Known Limitations
+
+- AI model performance depends on the quality and quantity of real training data.
+- Live UPI processing requires payment provider integration.
+- Late payments after QR expiry require manual refund handling.
+- Offline mode currently supports complaint text/location and token requests, not photographs.
+- Ward boundaries are visualised but are not automatically assigned to complaints.
+- Generated certificates do not represent official government 
+
+## 🌟 Project Highlights
+
+- Seven role-based dashboards.
+- End-to-end civic complaint management.
+- Digital ration distribution workflows.
+- AI-powered complaint classification and demand forecasting pipelines.
+- Geospatial services and route optimisation.
+- Secure payment verification.
+- Background task automation.
+- Offline-first functionality.
+- Automated test coverage.
+
+---
+
+## 👩‍💻 Author
+
+**Hemalatha Pulloju**
+
+Computer Science & Engineering – Artificial Intelligence and Machine Learning
+
+🔗 **GitHub:** [hemalathapulloju-droid](https://github.com/hemalathapulloju-droid)
+
+---
+
+\<p align="center">
+&#x20; \<strong> PRAJANIX – Technology for Smarter Governance and Better Public Services. \</strong>
+\</p>
