@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Access denied{% endblock %}
+{% block content %}<div class="empty card-x"><div class="em-ico" style="background:var(--grad-warm)"><i class="bi bi-shield-lock"></i></div><h5 class="justify-content-center">You don't have access to this page</h5><p>Your role ({{ user.get_role_display }}) isn't permitted here.</p><a class="btn btn-brand" href="{% url 'core:home' %}">Back to dashboard</a></div>{% endblock %}
